@@ -46,15 +46,15 @@ Mangalator is distributed as a standalone Android APK (`minSdk 34` / Android 14+
 
 *(Captured directly from Android Studio Pixel 8 AVD, Android 17)*
 
-| Home & Measurements | Live Floating Bar (Over Chrome) | Help & Floating Bar Guide | Step-by-Step Tutorial |
+| Home & Measurements | Live Floating Bar (Over Chrome) | Live Translation | Help & Floating Bar Guide |
 |---|---|---|---|
-| ![Home screen](./docs/images/screen-home.png) | ![Live floating bar overlay](./docs/images/screen-overlay.png) | ![Help and Floating Bar Guide](./docs/images/screen-help.png) | ![First-launch Tutorial](./docs/images/screen-tutorial.png) |
-| Start/stop overlay, language pair, mode toggle, and live spend/latency telemetry. | Expanded `Auto \| Snip \| Pin \| Auto ▾ \| Eye \| Stop` control bar floating over Chrome. | Replay tutorial, control bar reference, setup tips, and zero-email in-app feedback. | One-time 5-step walkthrough shown on first launch (re-playable anytime from Help). |
+| ![Home screen](./docs/images/screen-home.png) | ![Live floating bar overlay](./docs/images/screen-overlay.png) | ![Live Translation](./docs/images/screen-live-translation.jpg) | ![Help and Floating Bar Guide](./docs/images/screen-help.png) |
+| Start/stop overlay, language pair, mode toggle, and live spend/latency telemetry. | Expanded `Auto \| Snip \| Pin \| Auto ▾ \| Eye \| Stop` control bar floating over Chrome. | The translation takes about 3s - 6s. | Replay tutorial, control bar reference, setup tips, and zero-email in-app feedback. |
 
-| Options (Providers & Models) | Series Glossary | Setup Guide |
-|---|---|---|
-| ![Options screen](./docs/images/screen-options.png) | ![Glossary screen](./docs/images/screen-glossary.png) | ![Setup screen](./docs/images/screen-setup.png) |
-| Encrypted on-device keys, recommended presets, and searchable 400+ live model catalog. | Pin consistent character & term translations per reading series. | Step-by-step sideload restricted settings and live Accessibility connection status. |
+| Step-by-Step Tutorial | Options (Providers & Models) | Series Glossary | Setup Guide |
+|---|---|---|---|
+| ![First-launch Tutorial](./docs/images/screen-tutorial.png) | ![Options screen](./docs/images/screen-options.png) | ![Glossary screen](./docs/images/screen-glossary.png) | ![Setup screen](./docs/images/screen-setup.png) |
+| One-time 5-step walkthrough shown on first launch (re-playable anytime from Help). | Encrypted on-device keys, recommended presets, and searchable 400+ live model catalog. | Pin consistent character & term translations per reading series. | Step-by-step sideload restricted settings and live Accessibility connection status. |
 
 ---
 
