@@ -23,7 +23,7 @@ Mangalator is distributed as a standalone Android APK (`minSdk 34` / Android 14+
 | Build | Best For | Size | Download |
 |---|---|---|---|
 | **`Mangalator-arm64-v8a.apk`** | Modern Android phones *(recommended, smaller download)* | 47.0 MB | [**Download APK**](https://github.com/iL0Ki/Mangalator-Showcase/releases/latest/download/Mangalator-arm64-v8a.apk) |
-| **`Mangalator-universal.apk`** | Older/other Android ABIs & x86_64 emulators | 76.8 MB | [**Download APK**](https://github.com/iL0Ki/Mangalator-Showcase/releases/latest/download/Mangalator-universal.apk) |
+| **`Mangalator-universal.apk`** | Older/other Android ABIs & x86_64 emulators | 126.3 MB | [**Download APK**](https://github.com/iL0Ki/Mangalator-Showcase/releases/latest/download/Mangalator-universal.apk) |
 | **Release Notes & SHA-256** | All builds & `SHA256SUMS.txt` verification checksums | — | [**View Latest Release**](https://github.com/iL0Ki/Mangalator-Showcase/releases/latest) |
 
 ---
@@ -88,7 +88,7 @@ Mangalator is distributed as a standalone Android APK (`minSdk 34` / Android 14+
 
 ```mermaid
 flowchart LR
-    Reader["Selected Reader App\n(Single-App MediaProjection)"] -->|"1. VirtualDisplay + ImageReader\n(320ms Settle Debounce)"| Svc["OverlayProjectionService\n(Android 14+ foregroundServiceType=mediaProjection)"]
+    Reader["Selected Reader App\n(Single-App MediaProjection)"] -->|"1. VirtualDisplay + ImageReader\n(220ms Settle Debounce)"| Svc["OverlayProjectionService\n(Android 14+ foregroundServiceType=mediaProjection)"]
     Svc -->|"onCapturedContentVisibilityChanged(false)"| Detach["Remove All TYPE_APPLICATION_OVERLAY Views\n(0 overlays, 0 tokens in GCash/Home)"]
     Svc -->|"Settled Page Bitmap"| Box["Detection Backend\n(/api/v1/detect-boxes)"]
     Box -->|"2. Text Boxes + Insets & Pill Filter\n+ RTL/LTR Order"| Strip["On-Device Bubble Strip Collage"]
@@ -98,7 +98,7 @@ flowchart LR
     LLM -->|"3. Strict JSON {src, out}"| Overlay["TYPE_APPLICATION_OVERLAY Canvas\n(Jost typography, touch pass-through)"]
 ```
 
-1. **Non-Dropping Settle Detection & Caching:** `ImageReader` delivers rendered frames into a `320 ms` settle debounce loop paired with `AutoPageCoordinator` (`64×128` luma diff `< 1%` + perceptual `dHash`) so the final settled page is never dropped, and caches rendered pages in a 64-entry LRU cache (`(dHash, provider, model, sourceLang, targetLang, seriesId)`).
+1. **Non-Dropping Settle Detection & Caching:** `ImageReader` delivers rendered frames into a `220 ms` settle debounce loop paired with `AutoPageCoordinator` (`64×128` luma diff `< 1%` + perceptual `dHash`) so the final settled page is never dropped, and caches rendered pages in a 64-entry LRU cache (`(dHash, provider, model, sourceLang, targetLang, seriesId)`).
 2. **Box Detection Without Server Keys:** Your phone sends the reader window image to `/api/v1/detect-boxes`, which returns bubble bounding boxes, sampled background fill colors, and SFX vs dialogue classifications.
 3. **Reading Order & Single-Strip Vision Call:** Dialogue crops are sorted automatically (**RTL** for Japanese manga, **LTR** for Korean manhwa and Spanish/Western comics, or **auto-detected** from bubble aspect ratios), packed into one numbered JPEG strip, and translated in one structured JSON call directly from your phone to your AI provider.
 4. **Single-App Isolation + Offline Zero-Token Guard:**
